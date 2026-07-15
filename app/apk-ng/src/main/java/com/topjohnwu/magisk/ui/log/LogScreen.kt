@@ -129,7 +129,7 @@ fun LogScreen(viewModel: LogViewModel) {
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(progress = { 1f })
                 }
             } else {
                 when (selectedTab) {

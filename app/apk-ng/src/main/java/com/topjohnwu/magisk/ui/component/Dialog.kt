@@ -245,6 +245,7 @@ private fun LoadingDialog(showDialog: MutableState<Boolean>) {
                         horizontalArrangement = Arrangement.Start,
                     ) {
                         CircularProgressIndicator(
+                            progress = { 1f },
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
@@ -356,7 +357,10 @@ fun MarkdownTextAsync(getMarkdownText: suspend () -> String) {
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator(color = MaterialTheme.colorScheme.onBackground)
+            CircularProgressIndicator(
+                progress = { 1f },
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
     }
 }

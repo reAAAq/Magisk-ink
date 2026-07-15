@@ -1,5 +1,4 @@
 package com.topjohnwu.magisk.ui.deny
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -191,7 +190,7 @@ fun DenyListScreen(viewModel: DenyListViewModel, onBack: () -> Unit) {
                             style = MaterialTheme.typography.titleLarge
                         )
                         Spacer(Modifier.height(16.dp))
-                        CircularProgressIndicator()
+                        CircularProgressIndicator(progress = { 1f })
                     }
                 }
             } else {
@@ -271,7 +270,7 @@ private fun DenyAppCard(app: DenyAppState) {
                 )
             }
 
-            AnimatedVisibility(visible = app.isExpanded) {
+            if (app.isExpanded) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

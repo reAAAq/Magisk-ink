@@ -1,6 +1,5 @@
 package com.topjohnwu.magisk.databinding
 
-import android.animation.ValueAnimator
 import android.content.res.ColorStateList
 import android.graphics.Paint
 import android.graphics.drawable.Drawable
@@ -25,7 +24,6 @@ import androidx.databinding.BindingAdapter
 import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.databinding.InverseMethod
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -215,14 +213,7 @@ fun Chip.setOnCloseClickedListenerBinding(listener: View.OnClickListener) {
 
 @BindingAdapter("progressAnimated")
 fun ProgressBar.setProgressAnimated(newProgress: Int) {
-    val animator = tag as? ValueAnimator
-    animator?.cancel()
-
-    ValueAnimator.ofInt(progress, newProgress).apply {
-        interpolator = FastOutSlowInInterpolator()
-        addUpdateListener { progress = it.animatedValue as Int }
-        tag = this
-    }.start()
+    progress = newProgress
 }
 
 @BindingAdapter("android:text")

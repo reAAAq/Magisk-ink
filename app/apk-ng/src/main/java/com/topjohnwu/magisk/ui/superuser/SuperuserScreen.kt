@@ -65,7 +65,7 @@ fun SuperuserScreen(viewModel: SuperuserViewModel) {
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator()
+                CircularProgressIndicator(progress = { 1f })
             }
             return@Scaffold
         }

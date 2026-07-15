@@ -3,10 +3,6 @@ package com.topjohnwu.magisk.ui.module
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -162,7 +158,7 @@ fun ModuleScreen(viewModel: ModuleViewModel) {
                     .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator()
+                CircularProgressIndicator(progress = { 1f })
             }
             return@Scaffold
         }
@@ -265,7 +261,6 @@ private fun ModuleCard(item: ModuleItem, viewModel: ModuleViewModel, onUpdateCli
                 Box(
                     modifier = Modifier
                         .padding(top = 2.dp)
-                        .animateContentSize()
                 ) {
                     Text(
                         text = item.module.description,
@@ -295,11 +290,7 @@ private fun ModuleCard(item: ModuleItem, viewModel: ModuleViewModel, onUpdateCli
         )
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AnimatedVisibility(
-                visible = item.isEnabled && !item.isRemoved,
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) {
+            if (item.isEnabled && !item.isRemoved) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (item.showAction) {
                         Button(
@@ -330,11 +321,7 @@ private fun ModuleCard(item: ModuleItem, viewModel: ModuleViewModel, onUpdateCli
 
             Spacer(Modifier.weight(1f))
 
-            AnimatedVisibility(
-                visible = item.showUpdate && item.updateReady,
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) {
+            if (item.showUpdate && item.updateReady) {
                 Button(
                     modifier = Modifier.padding(end = 8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = updateBg),

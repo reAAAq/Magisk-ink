@@ -37,14 +37,16 @@ public class ConcealableBottomNavigationView extends BottomNavigationView {
 
     public ConcealableBottomNavigationView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
+        // Disable item transition animations on e-ink displays
+        setItemHorizontalTranslationEnabled(false);
     }
 
     private void recreateAnimator(int height) {
         Animator toHidden = ObjectAnimator.ofFloat(this, "translationY", height);
-        toHidden.setDuration(175);
+        toHidden.setDuration(0);
         toHidden.setInterpolator(new FastOutLinearInInterpolator());
         Animator toUnhidden = ObjectAnimator.ofFloat(this, "translationY", 0);
-        toUnhidden.setDuration(225);
+        toUnhidden.setDuration(0);
         toUnhidden.setInterpolator(new FastOutLinearInInterpolator());
 
         StateListAnimator animator = new StateListAnimator();

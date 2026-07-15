@@ -108,7 +108,7 @@ fun FlashScreen(viewModel: FlashViewModel, action: String, onBack: () -> Unit) {
 
             LaunchedEffect(items.size) {
                 if (items.isNotEmpty()) {
-                    listState.animateScrollToItem(items.size - 1)
+                    listState.scrollToItem(items.size - 1)
                 }
             }
 

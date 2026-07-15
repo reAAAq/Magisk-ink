@@ -112,6 +112,7 @@ fun <T: RvItem> RecyclerView.setAdapter(items: List<T>?, extraBindings: SparseAr
         val rva = (adapter as? RvItemAdapter<*>)
         if (rva == null || rva.items !== items || rva.extraBindings !== extraBindings) {
             adapter = RvItemAdapter(items, extraBindings)
+            itemAnimator = null
         }
     }
 }

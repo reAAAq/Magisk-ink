@@ -31,6 +31,7 @@ object MotionRevealHelper {
         val moveAnim = fab.createMoveAnim(revealInfo)
 
         AnimatorSet().also {
+            it.duration = 0
             if (expanded) {
                 it.play(revealAnim).after(moveAnim)
             } else {

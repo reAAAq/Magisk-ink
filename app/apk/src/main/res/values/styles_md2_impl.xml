@@ -114,7 +114,9 @@
     </style>
 
     <style name="WidgetFoundation.ProgressBar.Indeterminate" parent="Widget.AppCompat.ProgressBar.Horizontal">
-        <item name="android:indeterminate">true</item>
+        <item name="android:indeterminate">false</item>
+        <item name="android:max">100</item>
+        <item name="android:progress">100</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_width">100dp</item>
         <item name="android:indeterminateTint">?colorPrimary</item>
