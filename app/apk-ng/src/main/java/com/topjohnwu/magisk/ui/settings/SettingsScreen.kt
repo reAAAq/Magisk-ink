@@ -39,7 +39,6 @@ import com.topjohnwu.magisk.core.Info
 import com.topjohnwu.magisk.core.isRunningAsStub
 import com.topjohnwu.magisk.core.utils.LocaleSetting
 import com.topjohnwu.magisk.core.utils.MediaStoreUtils
-import com.topjohnwu.magisk.ui.ThemeState
 import com.topjohnwu.magisk.ui.component.SettingsArrow
 import com.topjohnwu.magisk.ui.component.SettingsDropdown
 import com.topjohnwu.magisk.ui.component.SettingsSwitch
@@ -116,23 +115,6 @@ private fun CustomizationSection(viewModel: SettingsViewModel) {
                 }
             )
         }
-
-        // Color Mode
-        val resources = LocalResources.current
-        val colorModeEntries = remember {
-            resources.getStringArray(CoreR.array.color_mode).toList()
-        }
-        var colorMode by remember { mutableIntStateOf(Config.colorMode) }
-        SettingsDropdown(
-            title = stringResource(CoreR.string.settings_color_mode),
-            items = colorModeEntries,
-            selectedIndex = colorMode,
-            onSelectedIndexChange = { index ->
-                colorMode = index
-                Config.colorMode = index
-                ThemeState.colorMode = index
-            }
-        )
 
         if (isRunningAsStub && ShortcutManagerCompat.isRequestPinShortcutSupported(context)) {
             SettingsArrow(

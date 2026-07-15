@@ -1,51 +1,48 @@
 package com.topjohnwu.magisk.ui
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import com.topjohnwu.magisk.core.Config
+import androidx.compose.ui.graphics.Color
 
-object ThemeState {
-    var colorMode by mutableIntStateOf(Config.colorMode)
-}
+private val InkColorScheme = lightColorScheme(
+    primary = Color.Black,
+    onPrimary = Color.White,
+    primaryContainer = Color.White,
+    onPrimaryContainer = Color.Black,
+    secondary = Color.Black,
+    onSecondary = Color.White,
+    secondaryContainer = Color.White,
+    onSecondaryContainer = Color.Black,
+    tertiary = Color.Black,
+    onTertiary = Color.White,
+    tertiaryContainer = Color.White,
+    onTertiaryContainer = Color.Black,
+    error = Color.Black,
+    onError = Color.White,
+    errorContainer = Color.White,
+    onErrorContainer = Color.Black,
+    background = Color.White,
+    onBackground = Color.Black,
+    surface = Color.White,
+    onSurface = Color.Black,
+    surfaceVariant = Color.White,
+    onSurfaceVariant = Color.Black,
+    outline = Color.Black,
+    outlineVariant = Color.Black,
+    scrim = Color.Black,
+    inverseSurface = Color.Black,
+    inverseOnSurface = Color.White,
+    inversePrimary = Color.White,
+    surfaceTint = Color.Transparent,
+)
 
 @Composable
 fun MagiskTheme(
     content: @Composable () -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
-    val mode = ThemeState.colorMode
-    val context = LocalContext.current
-
-    val isDarkTheme = when (mode) {
-        1 -> false
-        2 -> true
-        3 -> isDark
-        4 -> false
-        5 -> true
-        else -> isDark
-    }
-
-    val useDynamicColor = mode in listOf(3, 4, 5) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-
-    val colorScheme = when {
-        useDynamicColor && isDarkTheme -> dynamicDarkColorScheme(context)
-        useDynamicColor && !isDarkTheme -> dynamicLightColorScheme(context)
-        isDarkTheme -> darkColorScheme()
-        else -> lightColorScheme()
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = InkColorScheme,
         content = content
     )
 }

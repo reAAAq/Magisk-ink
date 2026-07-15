@@ -13,13 +13,9 @@ import androidx.core.content.res.use
 import androidx.core.view.WindowCompat
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
-import androidx.interpolator.view.animation.FastOutSlowInInterpolator
-import androidx.transition.AutoTransition
-import androidx.transition.TransitionManager
 import com.google.android.material.snackbar.Snackbar
 import com.topjohnwu.magisk.BR
 import com.topjohnwu.magisk.R
-import com.topjohnwu.magisk.core.Config
 import com.topjohnwu.magisk.core.base.ActivityExtension
 import com.topjohnwu.magisk.core.base.IActivityExtension
 import com.topjohnwu.magisk.core.isRunningAsStub
@@ -41,7 +37,7 @@ abstract class UIActivity<Binding : ViewDataBinding>
     open val snackbarAnchorView: View? get() = null
 
     init {
-        AppCompatDelegate.setDefaultNightMode(Config.darkTheme)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
     }
 
     override fun attachBaseContext(base: Context) {
@@ -130,12 +126,5 @@ abstract class UIActivity<Binding : ViewDataBinding>
 }
 
 fun ViewGroup.startAnimations() {
-    val transition = AutoTransition()
-        .setInterpolator(FastOutSlowInInterpolator())
-        .setDuration(400)
-        .excludeTarget(R.id.main_toolbar, true)
-    TransitionManager.beginDelayedTransition(
-        this,
-        transition
-    )
+    // Apply state immediately on e-ink displays.
 }
