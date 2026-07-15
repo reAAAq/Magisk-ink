@@ -234,22 +234,6 @@ fun HomeScreen(viewModel: HomeViewModel, installVm: InstallViewModel) {
                 onClick = { viewModel.onDeletePressed() },
                 enabled = Info.env.isActive
             )
-
-            Text(
-                text = stringResource(CoreR.string.home_support_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp)
-            )
-            SupportCard(onLinkClicked = viewModel::onLinkPressed)
-
-            Text(
-                text = stringResource(CoreR.string.home_follow_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp)
-            )
-            DevelopersCard(onLinkClicked = viewModel::onLinkPressed)
         }
     }
 
@@ -605,113 +589,6 @@ private fun StatusCard() {
                     VerticalDivider(
                         thickness = 0.5.dp,
                         modifier = Modifier.padding(vertical = 12.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SupportCard(onLinkClicked: (String) -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp)
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(CoreR.string.home_support_content),
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(onClick = { onLinkClicked(Const.Url.PATREON_URL) }) {
-                    Icon(
-                        painter = painterResource(CoreR.drawable.ic_patreon),
-                        contentDescription = stringResource(CoreR.string.patreon),
-                        modifier = Modifier.size(32.dp)
-                    )
-                }
-                IconButton(onClick = { onLinkClicked("https://paypal.me/magiskdonate") }) {
-                    Icon(
-                        painter = painterResource(CoreR.drawable.ic_paypal),
-                        contentDescription = stringResource(CoreR.string.paypal),
-                        modifier = Modifier.size(32.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-private data class LinkInfo(val label: Int, val icon: Int, val url: String)
-private data class DeveloperInfo(val name: String, val links: List<LinkInfo>)
-
-private val developers = listOf(
-    DeveloperInfo("topjohnwu", listOf(
-        LinkInfo(CoreR.string.twitter, CoreR.drawable.ic_twitter, "https://twitter.com/topjohnwu"),
-        LinkInfo(CoreR.string.github, CoreR.drawable.ic_github, Const.Url.SOURCE_CODE_URL),
-    )),
-    DeveloperInfo("vvb2060", listOf(
-        LinkInfo(CoreR.string.twitter, CoreR.drawable.ic_twitter, "https://twitter.com/vvb2060"),
-        LinkInfo(CoreR.string.github, CoreR.drawable.ic_github, "https://github.com/vvb2060"),
-    )),
-    DeveloperInfo("yujincheng08", listOf(
-        LinkInfo(CoreR.string.sponsor, CoreR.drawable.ic_favorite, "https://github.com/sponsors/yujincheng08"),
-        LinkInfo(CoreR.string.twitter, CoreR.drawable.ic_twitter, "https://twitter.com/shanasaimoe"),
-        LinkInfo(CoreR.string.github, CoreR.drawable.ic_github, "https://github.com/yujincheng08"),
-    )),
-    DeveloperInfo("rikkawww", listOf(
-        LinkInfo(CoreR.string.twitter, CoreR.drawable.ic_twitter, "https://twitter.com/rikkawww"),
-        LinkInfo(CoreR.string.github, CoreR.drawable.ic_github, "https://github.com/rikkawww"),
-    )),
-    DeveloperInfo("canyie", listOf(
-        LinkInfo(CoreR.string.twitter, CoreR.drawable.ic_twitter, "https://twitter.com/canyie2977"),
-        LinkInfo(CoreR.string.github, CoreR.drawable.ic_github, "https://github.com/canyie"),
-    )),
-)
-
-@Composable
-private fun DevelopersCard(onLinkClicked: (String) -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp)
-    ) {
-        Column {
-            developers.forEachIndexed { index, dev ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "@${dev.name}",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        dev.links.forEach { link ->
-                            IconButton(onClick = { onLinkClicked(link.url) }) {
-                                Icon(
-                                    painter = painterResource(link.icon),
-                                    contentDescription = stringResource(link.label),
-                                    modifier = Modifier.size(24.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-                if (index < developers.lastIndex) {
-                    HorizontalDivider(
-                        thickness = 0.5.dp,
-                        modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
             }
