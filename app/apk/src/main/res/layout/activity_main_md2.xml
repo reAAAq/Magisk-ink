@@ -48,7 +48,7 @@
             app:fitsSystemWindowsInsets="start|end|bottom"
             app:itemHorizontalTranslationEnabled="false"
             app:itemIconTint="@color/color_menu_tint"
-            app:itemRippleColor="?colorPrimary"
+            app:itemRippleColor="@android:color/transparent"
             app:itemTextAppearanceActive="@style/AppearanceFoundation.Tiny.Bold"
             app:itemTextAppearanceInactive="@style/AppearanceFoundation.Tiny.Bold"
             app:itemTextColor="@color/color_menu_tint"
