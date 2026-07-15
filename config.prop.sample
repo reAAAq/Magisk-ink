@@ -9,6 +9,9 @@ version=string
 # Output path. Default: out
 outdir=string
 
+# Application ID. Default: com.topjohnwu.magisk
+appPackage=string
+
 # List of ABIs to build, separated with ','
 # Default: armeabi-v7a,x86,arm64-v8a,x86_64
 abiList=[string]

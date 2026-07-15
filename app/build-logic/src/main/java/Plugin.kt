@@ -25,6 +25,7 @@ object Config {
     val versionCode: Int get() = get("magisk.versionCode")!!.toInt()
     val stubVersion: String get() = get("magisk.stubVersion")!!
     val abiList: List<String> get() = get("abiList")!!.split(",")
+    val appPackage: String get() = get("appPackage") ?: "com.topjohnwu.magisk"
 }
 
 fun Project.rootFile(path: String): File {
